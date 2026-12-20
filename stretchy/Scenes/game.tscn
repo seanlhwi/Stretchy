@@ -1,11 +1,30 @@
 [gd_scene format=3 uid="uid://fareib4vb6n3"]
 
-[ext_resource type="PackedScene" uid="uid://11w2443rjk1f" path="res://Scenes/pudding.tscn" id="1_ebmjs"]
+[ext_resource type="PackedScene" uid="uid://btdk0xhqc8lpb" path="res://Scenes/pudding.tscn" id="1_ebmjs"]
 
 [node name="Game" type="Node2D" unique_id=1397261754]
 
-[node name="Pudding" parent="." unique_id=574755179 instance=ExtResource("1_ebmjs")]
+[node name="Pudding" parent="." unique_id=103601602 instance=ExtResource("1_ebmjs")]
+key = "d"
+
+[node name="Pudding2" parent="." unique_id=319268658 instance=ExtResource("1_ebmjs")]
+position = Vector2(66, 0)
+key = "e"
+
+[node name="Pudding3" parent="." unique_id=274133080 instance=ExtResource("1_ebmjs")]
+position = Vector2(-66, 0)
+
+[node name="Pudding4" parent="." unique_id=257537730 instance=ExtResource("1_ebmjs")]
+z_index = -1
+position = Vector2(-33, -40)
+key = "c#"
+
+[node name="Pudding5" parent="." unique_id=1996110018 instance=ExtResource("1_ebmjs")]
+z_index = -1
+position = Vector2(33, -40)
+key = "d#"
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=732639840]
+offset = Vector2(0, -20)
 zoom = Vector2(3, 3)
 limit_enabled = false
