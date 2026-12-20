@@ -3,6 +3,10 @@
 [ext_resource type="Texture2D" uid="uid://ddswkl6lnnjsy" path="res://Assets/Stretchy.png" id="1_3flmj"]
 [ext_resource type="Script" uid="uid://cj15xf0lnhwuv" path="res://Scripts/animated_sprite_2d.gd" id="2_516ks"]
 
+[sub_resource type="AtlasTexture" id="AtlasTexture_3flmj"]
+atlas = ExtResource("1_3flmj")
+region = Rect2(0, 384, 128, 128)
+
 [sub_resource type="AtlasTexture" id="AtlasTexture_dwnve"]
 atlas = ExtResource("1_3flmj")
 region = Rect2(0, 384, 128, 128)
@@ -19,8 +23,20 @@ region = Rect2(256, 384, 128, 128)
 atlas = ExtResource("1_3flmj")
 region = Rect2(384, 384, 128, 128)
 
+[sub_resource type="AtlasTexture" id="AtlasTexture_516ks"]
+atlas = ExtResource("1_3flmj")
+region = Rect2(0, 384, 128, 128)
+
 [sub_resource type="SpriteFrames" id="SpriteFrames_k6cav"]
 animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_3flmj")
+}],
+"loop": 1,
+"name": &"idle",
+"speed": 5.0
+}, {
 "frames": [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_dwnve")
@@ -33,14 +49,27 @@ animations = [{
 }, {
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_oelhx")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_516ks")
 }],
-"loop": 1,
-"name": &"default",
-"speed": 5.0
+"loop": 0,
+"name": &"pudding",
+"speed": 20.0
 }]
 
-[node name="Pudding" type="Node2D" unique_id=574755179]
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_ap2ho"]
+radius = 28.0
+height = 66.0
+
+[node name="Pudding" type="CharacterBody2D" unique_id=103601602]
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1348743032]
 sprite_frames = SubResource("SpriteFrames_k6cav")
+animation = &"pudding"
 script = ExtResource("2_516ks")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1513700340]
+position = Vector2(1, -10)
+rotation = 1.5707964
+shape = SubResource("CapsuleShape2D_ap2ho")
