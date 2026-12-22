@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://btdk0xhqc8lpb"]
 
-[ext_resource type="Script" uid="uid://tw6plx17vgio" path="res://Scripts/pudding.gd" id="1_516ks"]
+[ext_resource type="Script" uid="uid://d0p80g55761ek" path="res://Scripts/pudding.gd" id="1_516ks"]
 [ext_resource type="Script" uid="uid://cj15xf0lnhwuv" path="res://Scripts/animated_sprite_2d.gd" id="2_516ks"]
 [ext_resource type="Texture2D" uid="uid://u7y8hcaque4e" path="res://Assets/Stretchy Pudding V2.png" id="2_dwnve"]
 
@@ -54,15 +54,17 @@ animations = [{
 radius = 28.0
 height = 66.0
 
-[node name="Pudding" type="CharacterBody2D" unique_id=103601602]
+[node name="Area2D" type="Area2D" unique_id=1019656807]
 script = ExtResource("1_516ks")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1348743032]
 sprite_frames = SubResource("SpriteFrames_k6cav")
-animation = &"pudding up"
+animation = &"pudding down"
 script = ExtResource("2_516ks")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1513700340]
 position = Vector2(1, -10)
 rotation = 1.5707964
 shape = SubResource("CapsuleShape2D_ap2ho")
+
+[connection signal="input_event" from="." to="." method="_on_input_event"]
