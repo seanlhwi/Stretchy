@@ -16,10 +16,10 @@ config/features=PackedStringArray("4.7", "Forward Plus")
 
 [display]
 
-window/size/viewport_width=2160
-window/size/viewport_height=1440
+window/size/viewport_width=1800
+window/size/viewport_height=1080
 window/stretch/mode="viewport"
-mouse_cursor/custom_image="uid://eti5md58ub7u"
+mouse_cursor/custom_image="uid://c0a451fb4brh6"
 
 [editor_plugins]
 
