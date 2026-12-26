@@ -11,7 +11,7 @@ config_version=5
 [application]
 
 config/name="Stretchy"
-run/main_scene="uid://fareib4vb6n3"
+run/main_scene="uid://dhqs0db7stmk8"
 config/features=PackedStringArray("4.7", "Forward Plus")
 
 [display]
