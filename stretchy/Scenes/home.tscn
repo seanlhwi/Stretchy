@@ -1,32 +1,59 @@
 [gd_scene format=3 uid="uid://cdsulenblf2js"]
 
-[ext_resource type="Script" uid="uid://bbfyetpafss6o" path="res://Scenes/home.gd" id="1_dt112"]
+[ext_resource type="Script" uid="uid://dwlvhkvi42akl" path="res://Scripts/home.gd" id="1_dt112"]
 [ext_resource type="Texture2D" uid="uid://c0a451fb4brh6" path="res://Assets/PuddingHome.png" id="1_uq2cn"]
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_dt112"]
-atlas = ExtResource("1_uq2cn")
-region = Rect2(0, 0, 32, 32)
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ap2ho"]
+bg_color = Color(0.9882353, 0.9372549, 0.5529412, 1)
+corner_radius_top_left = 16
+corner_radius_top_right = 16
+corner_radius_bottom_right = 16
+corner_radius_bottom_left = 16
+shadow_size = 2
+shadow_offset = Vector2(0, 1)
 
-[sub_resource type="SpriteFrames" id="SpriteFrames_xuden"]
-animations = [{
-"frames": [{
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_dt112")
-}],
-"loop": 1,
-"name": &"default",
-"speed": 5.0
-}]
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_dt112"]
+bg_color = Color(0.9882353, 0.9372549, 0.5529412, 1)
+corner_radius_top_left = 16
+corner_radius_top_right = 16
+corner_radius_bottom_right = 16
+corner_radius_bottom_left = 16
+shadow_size = 2
+shadow_offset = Vector2(0, 1)
 
-[sub_resource type="CircleShape2D" id="CircleShape2D_xuden"]
-radius = 14.0
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ibywg"]
+bg_color = Color(0.6509804, 0.33333334, 0.37254903, 1)
+corner_radius_top_left = 16
+corner_radius_top_right = 16
+corner_radius_bottom_right = 16
+corner_radius_bottom_left = 16
+shadow_size = 2
+shadow_offset = Vector2(0, 1)
 
-[node name="Home" type="Area2D" unique_id=1257264935]
+[node name="Home" type="Control" unique_id=2105861725]
+layout_mode = 3
+anchors_preset = 0
 script = ExtResource("1_dt112")
 
-[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=448044341]
-sprite_frames = SubResource("SpriteFrames_xuden")
+[node name="ESC" type="Button" parent="." unique_id=457004597]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -34.0
+offset_top = -17.0
+offset_right = 34.0
+offset_bottom = 17.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_styles/normal = SubResource("StyleBoxFlat_ap2ho")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_dt112")
+theme_override_styles/hover = SubResource("StyleBoxFlat_ibywg")
+text = "ESC"
+icon = ExtResource("1_uq2cn")
+alignment = 0
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1261772788]
-position = Vector2(0, 3)
-shape = SubResource("CircleShape2D_xuden")
+[connection signal="pressed" from="ESC" to="." method="_on_esc_pressed"]

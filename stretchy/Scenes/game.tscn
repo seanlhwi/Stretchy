@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://fareib4vb6n3"]
 
 [ext_resource type="PackedScene" uid="uid://btdk0xhqc8lpb" path="res://Scenes/pudding.tscn" id="1_ebmjs"]
+[ext_resource type="PackedScene" uid="uid://cdsulenblf2js" path="res://Scenes/home.tscn" id="2_qxrlw"]
 
 [sub_resource type="CompressedTexture2D" id="CompressedTexture2D_ebmjs"]
 load_path = "res://.godot/imported/Pudding Background.png-efbe69556101895352c4ef5e77a68fe3.ctex"
@@ -84,6 +85,10 @@ key = "g#"
 z_index = -1
 position = Vector2(128, -40)
 key = "a#"
+
+[node name="Home" parent="." unique_id=2105861725 instance=ExtResource("2_qxrlw")]
+offset_transform_enabled = true
+offset_transform_position = Vector2(-260, -170)
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=732639840]
 offset = Vector2(0, -20)
