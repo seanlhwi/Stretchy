@@ -87,7 +87,6 @@ key = "a#"
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=732639840]
 offset = Vector2(0, -20)
-zoom = Vector2(3, 3)
 limit_enabled = false
 
 [node name="TileMap" type="TileMap" parent="." unique_id=1443944155]
