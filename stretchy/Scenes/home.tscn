@@ -1,0 +1,32 @@
+[gd_scene format=3 uid="uid://cdsulenblf2js"]
+
+[ext_resource type="Script" uid="uid://bbfyetpafss6o" path="res://Scenes/home.gd" id="1_dt112"]
+[ext_resource type="Texture2D" uid="uid://c0a451fb4brh6" path="res://Assets/PuddingHome.png" id="1_uq2cn"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_dt112"]
+atlas = ExtResource("1_uq2cn")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_xuden"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_dt112")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_xuden"]
+radius = 14.0
+
+[node name="Home" type="Area2D" unique_id=1257264935]
+script = ExtResource("1_dt112")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=448044341]
+sprite_frames = SubResource("SpriteFrames_xuden")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1261772788]
+position = Vector2(0, 3)
+shape = SubResource("CircleShape2D_xuden")
