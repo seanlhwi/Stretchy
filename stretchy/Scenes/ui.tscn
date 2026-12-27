@@ -2,6 +2,7 @@
 
 [ext_resource type="Texture2D" uid="uid://eti5md58ub7u" path="res://Assets/Pudding Background.png" id="1_jxero"]
 [ext_resource type="Script" uid="uid://dqsdtiti8wn1l" path="res://Scripts/ui.gd" id="1_qdvrb"]
+[ext_resource type="Script" uid="uid://bpwpryru8sksx" path="res://Scripts/area_2d.gd" id="3_2246s"]
 [ext_resource type="Texture2D" uid="uid://u7y8hcaque4e" path="res://Assets/Stretchy Pudding V2.png" id="3_nf4gj"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_qdvrb"]
@@ -107,6 +108,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+mouse_filter = 2
 script = ExtResource("1_qdvrb")
 
 [node name="TileMap" type="TileMap" parent="." unique_id=2080101908]
@@ -117,19 +119,18 @@ layer_0/tile_data = PackedInt32Array(0, 131072, 0, 65536, 131072, 1, 1, 196608, 
 
 [node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=1714582405]
 layout_mode = 1
-anchors_preset = 8
+anchors_preset = 7
 anchor_left = 0.5
-anchor_top = 0.5
+anchor_top = 1.0
 anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -161.78125
-offset_top = -59.5625
-offset_right = 161.78125
-offset_bottom = 59.5625
+anchor_bottom = 1.0
+offset_left = -161.781
+offset_top = -175.0
+offset_right = 161.7815
+offset_bottom = -55.875
 grow_horizontal = 2
-grow_vertical = 2
+grow_vertical = 0
 offset_transform_enabled = true
-offset_transform_position = Vector2(0, 100)
 theme_override_constants/separation = 4
 
 [node name="Keyboard" type="Button" parent="VBoxContainer" unique_id=964564260]
@@ -163,16 +164,18 @@ theme_override_styles/hover = SubResource("StyleBoxFlat_nf4gj")
 text = "Exit"
 
 [node name="Area2D" type="Area2D" parent="." unique_id=691049032]
+script = ExtResource("3_2246s")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Area2D" unique_id=847779915]
-position = Vector2(360, 160)
+position = Vector2(361, 161)
 scale = Vector2(3, 3)
 sprite_frames = SubResource("SpriteFrames_xuden")
 animation = &"one"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=148861192]
-position = Vector2(362, 129)
+position = Vector2(362, 130)
 rotation = 1.5707964
 shape = SubResource("CapsuleShape2D_ap2ho")
 
 [connection signal="pressed" from="VBoxContainer/Keyboard" to="." method="_on_keyboard_pressed"]
+[connection signal="input_event" from="Area2D" to="." method="_on_area_2d_input_event"]
