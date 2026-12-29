@@ -2,8 +2,9 @@
 
 [ext_resource type="Texture2D" uid="uid://eti5md58ub7u" path="res://Assets/Pudding Background.png" id="1_jxero"]
 [ext_resource type="Script" uid="uid://dqsdtiti8wn1l" path="res://Scripts/ui.gd" id="1_qdvrb"]
-[ext_resource type="Script" uid="uid://bpwpryru8sksx" path="res://Scripts/area_2d.gd" id="3_2246s"]
+[ext_resource type="Script" uid="uid://bpwpryru8sksx" path="res://Scripts/logo_check.gd" id="3_2246s"]
 [ext_resource type="Texture2D" uid="uid://u7y8hcaque4e" path="res://Assets/Stretchy Pudding V2.png" id="3_nf4gj"]
+[ext_resource type="Script" uid="uid://d33xnvax2fieb" path="res://Scenes/logo_anim.gd" id="5_q7pk6"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_qdvrb"]
 texture = ExtResource("1_jxero")
@@ -92,7 +93,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_ryf15")
 }],
-"loop": 1,
+"loop": 0,
 "name": &"one",
 "speed": 20.0
 }]
@@ -131,6 +132,7 @@ offset_bottom = -55.875
 grow_horizontal = 2
 grow_vertical = 0
 offset_transform_enabled = true
+mouse_filter = 2
 theme_override_constants/separation = 4
 
 [node name="Keyboard" type="Button" parent="VBoxContainer" unique_id=964564260]
@@ -164,18 +166,23 @@ theme_override_styles/hover = SubResource("StyleBoxFlat_nf4gj")
 text = "Exit"
 
 [node name="Area2D" type="Area2D" parent="." unique_id=691049032]
+z_index = 2
 script = ExtResource("3_2246s")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Area2D" unique_id=847779915]
+z_index = 2
 position = Vector2(361, 161)
 scale = Vector2(3, 3)
 sprite_frames = SubResource("SpriteFrames_xuden")
 animation = &"one"
+script = ExtResource("5_q7pk6")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=148861192]
+z_index = 2
 position = Vector2(362, 130)
 rotation = 1.5707964
 shape = SubResource("CapsuleShape2D_ap2ho")
 
 [connection signal="pressed" from="VBoxContainer/Keyboard" to="." method="_on_keyboard_pressed"]
 [connection signal="input_event" from="Area2D" to="." method="_on_area_2d_input_event"]
+[connection signal="input_event" from="Area2D" to="Area2D" method="_on_input_event"]

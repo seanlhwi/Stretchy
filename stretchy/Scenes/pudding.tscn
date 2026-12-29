@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://btdk0xhqc8lpb"]
 
-[ext_resource type="Script" uid="uid://d0p80g55761ek" path="res://Scripts/pudding.gd" id="1_516ks"]
-[ext_resource type="Script" uid="uid://cj15xf0lnhwuv" path="res://Scripts/animated_sprite_2d.gd" id="2_516ks"]
+[ext_resource type="Script" uid="uid://d0p80g55761ek" path="res://Scripts/pudding_check.gd" id="1_516ks"]
+[ext_resource type="Script" uid="uid://cj15xf0lnhwuv" path="res://Scripts/pudding_anim.gd" id="2_516ks"]
 [ext_resource type="Texture2D" uid="uid://u7y8hcaque4e" path="res://Assets/Stretchy Pudding V2.png" id="2_dwnve"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_4nmpv"]
