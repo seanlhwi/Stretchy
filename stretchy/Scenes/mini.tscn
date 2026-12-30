@@ -1,0 +1,71 @@
+[gd_scene format=3 uid="uid://cqoedd8lb6qqv"]
+
+[ext_resource type="Texture2D" uid="uid://eti5md58ub7u" path="res://Assets/Pudding Background.png" id="1_3vt43"]
+[ext_resource type="Script" uid="uid://ciiuvmidsqoe2" path="res://Scenes/area_2d.gd" id="2_ad2gf"]
+[ext_resource type="Texture2D" uid="uid://u7y8hcaque4e" path="res://Assets/Stretchy Pudding V2.png" id="2_g4p6j"]
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_ad2gf"]
+texture = ExtResource("1_3vt43")
+0:0/0 = 0
+1:0/0 = 0
+2:0/0 = 0
+3:0/0 = 0
+0:1/0 = 0
+1:1/0 = 0
+2:1/0 = 0
+3:1/0 = 0
+0:2/0 = 0
+1:2/0 = 0
+2:2/0 = 0
+3:2/0 = 0
+0:3/0 = 0
+1:3/0 = 0
+2:3/0 = 0
+3:3/0 = 0
+
+[sub_resource type="TileSet" id="TileSet_xuden"]
+sources/0 = SubResource("TileSetAtlasSource_ad2gf")
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_ap2ho"]
+radius = 28.0
+height = 64.0
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3jky3"]
+atlas = ExtResource("2_g4p6j")
+region = Rect2(0, 0, 128, 128)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_xuden"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_3jky3")
+}],
+"loop": 1,
+"name": &"sprite",
+"speed": 5.0
+}]
+
+[node name="mini" type="Node2D" unique_id=307711149]
+
+[node name="TileMap" type="TileMap" parent="." unique_id=24120129]
+tile_set = SubResource("TileSet_xuden")
+format = 2
+
+[node name="Area2D" type="Area2D" parent="." unique_id=1699108832]
+position = Vector2(0, -17)
+script = ExtResource("2_ad2gf")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=505983064]
+z_index = 1
+position = Vector2(0, -11)
+rotation = 1.5707964
+shape = SubResource("CapsuleShape2D_ap2ho")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Area2D" unique_id=1091604881]
+sprite_frames = SubResource("SpriteFrames_xuden")
+animation = &"sprite"
+
+[node name="Timer" type="Timer" parent="Area2D" unique_id=1302882186]
+wait_time = 3.0
+
+[connection signal="input_event" from="Area2D" to="Area2D" method="_on_input_event"]
