@@ -9,13 +9,15 @@ var speed: float  = 600.0 #default speed the pudding travels upwards to until it
 
 var is_moving: bool = false #checks whether sprite is moving so that clicks don't get counted after the timer is stopped
 
-const POWER: float     = 20 #how far each click takes the sprite, used for height variable
+const POWER: float     = 30 #how far each click takes the sprite, used for height variable
 const FRIC: float      = 50.0 #used to slow down sprite within FRIC_DIST
 const FRIC_DIST: float = 100.0 #the range at the end of the total height where speed is reduced
 
-const SQUASH  = Vector2(1.5, 0.5)
+const SQUASH  = Vector2(1.3, 0.7)
 const STRETCH = Vector2(0.5, 1.5)
-const NORMAL = Vector2(1.0, 1.0)
+const NORMAL  = Vector2(1.0, 1.0)
+const JIG_1   = Vector2(1.1, 0.9)
+const JIG_2   = Vector2(0.9, 1.1)
 
 var target_scale = NORMAL
 var scale_speed = 0.0
@@ -52,19 +54,32 @@ func _process(delta: float) -> void: #calculates smthn like physics process? nee
 	#squash and stretch
 	if not timer.is_stopped() and not is_moving:
 		target_scale = SQUASH
-		scale_speed = 1
+		scale_speed = 0.2
 	
 	elif timer.is_stopped() and is_moving:
 		target_scale = STRETCH
 		scale_speed = 5.0
 	
 	elif timer.is_stopped() and not is_moving:
+		#target_scale = NORMAL
+		#scale_speed = 3.0
+		target_scale = JIG_1
+		scale_speed = 5.0
+		
+		target_scale = JIG_2
+		scale_speed = 5.0
+		
+		target_scale = JIG_1
+		scale_speed = 5.0
+		
 		target_scale = NORMAL
-		scale_speed = 10.0
+		scale_speed = 5.0
+		
+		
 		
 	animated_2d.scale.x = move_toward(animated_2d.scale.x, target_scale.x, scale_speed * delta) #moves the x scale gradually
 	animated_2d.scale.y = move_toward(animated_2d.scale.y, target_scale.y, scale_speed * delta) #moves the y scale gradually
 		
 #I hope I learneddd
 
-#tried doing scale??? but then i expected to do wrong, but for some reason I got the going up part unintentionally right, but the going down part is rly sudden. FIXED
+#need to fix jiggle
